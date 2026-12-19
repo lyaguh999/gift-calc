@@ -7,68 +7,51 @@
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-          },
-          colors: {
-            winter: {
-              950: '#0b1120',
-              900: '#0f172a',
-              800: '#1e293b',
-              700: '#334155',
-            }
-          }
-        }
-      }
-    }
-  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    body {
-      font-family: 'Inter', system-ui, sans-serif;
-      background: radial-gradient(circle at top, #172554 0%, #0f172a 45%, #090d16 100%);
-      color: #f1f5f9;
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
       min-height: 100vh;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #172554 0%, #0f172a 48%, #090d16 100%);
+      color: #f1f5f9;
       overflow-x: hidden;
     }
 
-    /* Glassmorphism panel */
+    /* Полупрозрачная зимняя карточка */
     .glass-card {
       position: relative;
       overflow: hidden;
-      border-radius: 12px;
-      background: rgba(15, 23, 42, 0.72);
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.78);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(148, 163, 184, 0.18);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      box-shadow: 0 10px 28px rgba(2, 6, 23, 0.45);
     }
 
-    /* Decorative snow cap sitting flush across 100% width */
-    .snow-cap-wrapper {
-      position: relative;
-      overflow: hidden;
-    }
+    /* Цельная снежная шапка строго от 0 до 100% ширины */
     .snow-cap {
       position: absolute;
       top: 0;
       left: 0;
       right: 0;
       width: 100%;
-      height: 10px;
-      max-width: none;
+      height: 12px;
       display: block;
       pointer-events: none;
       z-index: 2;
-      filter: drop-shadow(0 1px 2px rgba(186, 230, 253, 0.25));
+      filter: drop-shadow(0 1px 2px rgba(186, 230, 253, 0.28));
     }
 
-    /* Subtle falling snow canvas */
+    /* Фоновый снегопад */
     #snowCanvas {
       position: fixed;
       inset: 0;
@@ -79,7 +62,7 @@
       opacity: 0.75;
     }
 
-    /* Remove ugly default number arrows */
+    /* Убираем стандартные стрелки у числовых полей */
     input[type=number]::-webkit-inner-spin-button,
     input[type=number]::-webkit-outer-spin-button {
       -webkit-appearance: none;
@@ -89,52 +72,90 @@
       -moz-appearance: textfield;
     }
 
-    /* Smooth pulse for dropzone active state */
+    /* Подсветка зоны при перетаскивании файла */
     .dropzone-active {
       border-color: #38bdf8 !important;
-      background: rgba(14, 165, 233, 0.12) !important;
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+      background: rgba(14, 165, 233, 0.14) !important;
     }
   </style>
 </head>
-<body class="relative antialiased selection:bg-sky-500/30 selection:text-sky-200">
-  <!-- Background falling snow canvas -->
-  <canvas id="snowCanvas"></canvas>
+<body class="p-3 sm:p-4">
+  <!-- Canvas со снегопадом -->
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
 
-  <!-- Main Container -->
-  <div class="relative z-10 max-w-6xl mx-auto px-3 py-3 sm:py-4 space-y-3">
+  <!-- Основной контейнер приложения -->
+  <main class="relative z-10 max-w-5xl mx-auto space-y-3">
 
-    <!-- Header with Snow Cap -->
-    <header class="snow-cap-wrapper glass-card rounded-xl px-3.5 py-3 flex flex-wrap items-center justify-between gap-2">
-      <!-- Solid seamless Snow Cap SVG -->
-      <svg class="snow-cap-svg" viewBox="0 0 1200 16" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0,11 L0,0 L1200,0 L1200,11 C1150,15 1090,6 1020,11 C950,16 880,6 810,11 C740,16 670,6 600,11 C530,16 460,6 390,11 C320,16 250,6 180,11 C110,16 50,7 0,11 Z" fill="#f8fafc" opacity="0.96"/>
+    <!-- Компактная шапка -->
+    <header class="glass-card px-4 py-3 flex flex-wrap items-center justify-between gap-2.5">
+      <svg class="snow-cap" viewBox="0 0 1200 16" preserveAspectRatio="none" width="100%" height="12" aria-hidden="true">
+        <path d="M0,10 L0,0 L1200,0 L1200,10 C1130,15 1060,5 980,10 C900,15 820,5 740,10 C660,15 580,5 500,10 C420,15 340,5 260,10 C180,15 90,5 0,10 Z" fill="#f8fafc" opacity="0.96"></path>
       </svg>
 
-      <div class="flex items-center gap-2.5">
-        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500/20 to-sky-500/20 border border-emerald-400/30 flex items-center justify-center shrink-0 text-base shadow-inner">
+      <div class="flex items-center gap-2.5 pt-1 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-600/40 to-sky-600/40 border border-sky-400/30 flex items-center justify-center text-lg shrink-0">
           🎄
         </div>
-        <div>
-          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-tight">
-            Калькулятор подарков <span class="text-sky-400">STALCRAFT: X</span>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-extrabold text-white tracking-tight leading-tight truncate">
+            Калькулятор подарков STALCRAFT: X
           </h1>
-          <p class="text-[11px] text-slate-300 leading-tight">
-            «Ёлочка» • Подсчёт по скриншоту с проверкой по весу (200 г)
+          <p class="text-[11px] text-sky-300/90 leading-tight truncate">
+            Событие «Ёлочка» • 1 подарок = 200 г (0,2 кг)
           </p>
         </div>
       </div>
 
-      <button id="toggleSnowBtn" type="button"
-        class="px-2.5 py-1.5 rounded-lg text-[11px] font-medium bg-slate-800/80 hover:bg-slate-700/80 text-slate-200 border border-slate-600/50 transition flex items-center gap-1 shrink-0 cursor-pointer"
-        title="Включить или выключить снегопад">
-        <span id="snowIcon">❄️</span>
-        <span id="snowText">Снег: вкл</span>
-      </button>
+      <div class="flex items-center gap-2 shrink-0 pt-1">
+        <button id="toggleApiKeyBtn" type="button"
+          class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-800/90 hover:bg-slate-700/90 text-slate-100 border border-slate-600/60 transition flex items-center gap-1.5 cursor-pointer"
+          title="Настроить Gemini API ключ">
+          <span>🔑</span>
+          <span>API ключ</span>
+          <span id="apiKeyStatusDot" class="w-2 h-2 rounded-full bg-slate-500"></span>
+        </button>
+
+        <button id="toggleSnowBtn" type="button"
+          class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-800/90 hover:bg-slate-700/90 text-slate-100 border border-slate-600/60 transition flex items-center gap-1.5 cursor-pointer"
+          title="Включить или выключить снегопад">
+          <span id="snowIcon">❄️</span>
+          <span id="snowText">Снег: вкл</span>
+        </button>
+      </div>
     </header>
 
-    <!-- Notification / Status Banner (replaces alert) -->
-    <div id="statusBanner" class="hidden rounded-lg px-3 py-2 text-xs font-medium border flex items-center justify-between gap-2 transition-all">
+    <!-- Сворачиваемая панель Gemini API ключа -->
+    <section id="apiKeyPanel" class="hidden glass-card px-4 py-3 border border-sky-500/35">
+      <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+        <div class="flex-1 flex items-center gap-1.5">
+          <input id="apiKeyInput" type="password" autocomplete="off" spellcheck="false"
+            placeholder="Вставьте Gemini API ключ (AIza...)"
+            class="w-full px-3 py-1.5 rounded-lg bg-slate-950/90 border border-slate-700 focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 outline-none text-white text-xs font-mono transition" />
+          <button id="toggleApiKeyVisibilityBtn" type="button"
+            class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs transition cursor-pointer shrink-0"
+            title="Показать / скрыть ключ">
+            👁
+          </button>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="saveApiKeyBtn" type="button"
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition cursor-pointer">
+            Сохранить
+          </button>
+          <button id="clearApiKeyBtn" type="button"
+            class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-rose-950/80 text-rose-300 border border-slate-700 hover:border-rose-500/40 transition cursor-pointer">
+            Очистить
+          </button>
+        </div>
+      </div>
+      <p class="text-[11px] text-slate-400 mt-1.5 leading-snug">
+        Ключ сохраняется только в <code class="text-slate-300">localStorage</code> вашего браузера. Получить бесплатный ключ можно в
+        <a href="https://aistudio.google.com/" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:text-sky-300 underline underline-offset-2">Google AI Studio</a>.
+      </p>
+    </section>
+
+    <!-- Баннер уведомлений / ошибок -->
+    <div id="statusBanner" class="hidden rounded-xl px-3.5 py-2.5 text-xs font-medium border flex items-center justify-between gap-2">
       <div class="flex items-center gap-2">
         <span id="statusBannerIcon">ℹ️</span>
         <span id="statusBannerText"></span>
@@ -142,34 +163,33 @@
       <button id="closeBannerBtn" type="button" class="text-current opacity-70 hover:opacity-100 text-base leading-none px-1 cursor-pointer">&times;</button>
     </div>
 
-    <!-- Main 2-Column Compact Grid on Desktop -->
+    <!-- Двухколоночная компактная сетка -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
 
-      <!-- Left Column: Screenshot Upload / Paste Zone -->
-      <section class="lg:col-span-5 snow-cap-wrapper glass-card rounded-xl p-3.5 space-y-2.5">
-        <svg class="snow-cap-svg" viewBox="0 0 1200 16" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0,11 L0,0 L1200,0 L1200,11 C1140,15 1070,6 990,11 C910,16 830,6 750,11 C670,16 590,6 510,11 C430,16 350,6 270,11 C190,16 100,6 0,11 Z" fill="#f8fafc" opacity="0.95"/>
+      <!-- Левая колонка: Скриншот и детализация -->
+      <section class="lg:col-span-5 glass-card p-3.5 space-y-2.5">
+        <svg class="snow-cap" viewBox="0 0 1200 16" preserveAspectRatio="none" width="100%" height="12" aria-hidden="true">
+          <path d="M0,10 L0,0 L1200,0 L1200,10 C1140,15 1070,6 990,10 C910,15 830,6 750,10 C670,15 590,6 510,10 C430,15 350,6 270,10 C190,15 100,6 0,10 Z" fill="#f8fafc" opacity="0.95"></path>
         </svg>
 
-        <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center justify-between gap-2 pt-1">
           <h2 class="text-sm font-bold text-white flex items-center gap-1.5">
             <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-sky-500/20 text-sky-300 text-[10px] font-bold border border-sky-400/30">1</span>
             Скриншот инвентаря
           </h2>
-          <span class="text-[10px] text-slate-400 bg-slate-800/70 px-2 py-0.5 rounded border border-slate-700/60">
-            <kbd class="px-1 rounded bg-slate-700 text-slate-200 font-semibold">Ctrl+V</kbd>
+          <span class="text-[10px] text-slate-300 bg-slate-800/80 px-2 py-0.5 rounded border border-slate-700/70">
+            <kbd class="font-semibold">Ctrl+V</kbd>
           </span>
         </div>
 
-        <!-- Hidden File Input -->
         <input type="file" id="fileInput" accept="image/*" class="hidden" />
 
-        <!-- Dropzone Empty State -->
+        <!-- Зона загрузки -->
         <div id="dropzone"
-          class="border-2 border-dashed border-slate-600/80 hover:border-sky-400/70 rounded-xl p-4 sm:p-6 text-center cursor-pointer transition-all bg-slate-900/50 hover:bg-slate-800/50 flex flex-col items-center justify-center gap-2 min-h-[180px]">
+          class="border-2 border-dashed border-slate-600/80 hover:border-sky-400/75 rounded-xl p-5 text-center cursor-pointer transition bg-slate-900/55 hover:bg-slate-800/55 flex flex-col items-center justify-center gap-2 min-h-[185px]">
           <div class="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-300">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
             </svg>
           </div>
           <div>
@@ -182,70 +202,65 @@
           </div>
         </div>
 
-        <!-- Image Preview State (hidden initially) -->
+        <!-- Превью скриншота -->
         <div id="previewContainer" class="hidden space-y-2">
-          <div class="relative rounded-xl overflow-hidden border border-slate-700/80 bg-slate-950/70 flex items-center justify-center max-h-[250px]">
+          <div class="relative rounded-xl overflow-hidden border border-slate-700/80 bg-slate-950/75 flex items-center justify-center min-h-[160px] max-h-[250px]">
             <img id="previewImage" src="" alt="Предпросмотр скриншота подарков" class="max-h-[250px] w-auto max-w-full object-contain" />
 
-            <!-- Clear Cross Button (×) -->
             <button id="removeImageCrossBtn" type="button"
-              class="absolute top-2 right-2 w-7 h-7 rounded-full bg-rose-600/90 hover:bg-rose-500 text-white shadow-lg flex items-center justify-center transition cursor-pointer border border-rose-300/40"
+              class="absolute top-2 right-2 w-7 h-7 rounded-full bg-rose-600/95 hover:bg-rose-500 text-white shadow-lg flex items-center justify-center transition cursor-pointer border border-rose-300/40"
               title="Убрать скриншот">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
               </svg>
             </button>
 
-            <!-- Loading Overlay -->
-            <div id="loadingOverlay" class="hidden absolute inset-0 bg-slate-950/80 backdrop-blur-sm flex flex-col items-center justify-center gap-2 p-3 text-center">
-              <div class="w-8 h-8 rounded-full border-3 border-sky-400/30 border-t-sky-400 animate-spin"></div>
-              <p class="text-xs font-semibold text-white">Анализирую скриншот и вес...</p>
+            <div id="loadingOverlay" class="hidden absolute inset-0 bg-slate-950/85 backdrop-blur-sm flex flex-col items-center justify-center gap-2 p-3 text-center">
+              <div class="w-8 h-8 rounded-full border-4 border-sky-400/25 border-t-sky-400 animate-spin"></div>
+              <p class="text-xs font-semibold text-white">Анализирую скриншот и проверяю вес...</p>
             </div>
           </div>
 
-          <!-- Action Buttons under preview -->
           <div class="flex items-center justify-between gap-2">
-            <button id="reanalyzeBtn" type="button"
-              class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white transition flex items-center gap-1.5 cursor-pointer disabled:opacity-50">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
-              </svg>
-              Пересчитать
+            <button id="analyzeBtn" type="button"
+              class="flex-1 px-3 py-2 rounded-lg text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white transition flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50">
+              <span>🔍</span>
+              <span>Распознать подарки</span>
             </button>
             <button id="removeImageBtn" type="button"
-              class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-rose-950/80 text-rose-300 border border-slate-700 hover:border-rose-500/40 transition flex items-center gap-1 cursor-pointer">
-              <span>×</span> Убрать
+              class="px-3 py-2 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-rose-950/80 text-rose-300 border border-slate-700 hover:border-rose-500/40 transition flex items-center gap-1 cursor-pointer">
+              <span>×</span>
+              <span>Убрать</span>
             </button>
           </div>
         </div>
 
-        <!-- Verification Breakdown Panel (Детализация распознавания) -->
-        <div id="detailsPanel" class="hidden pt-1.5 border-t border-slate-700/60">
+        <!-- Детализация распознавания -->
+        <div id="detailsPanel" class="hidden pt-2 border-t border-slate-700/60">
           <button id="toggleDetailsBtn" type="button"
             class="w-full flex items-center justify-between text-[11px] font-semibold text-slate-300 hover:text-white py-1 transition cursor-pointer">
             <span class="flex items-center gap-1.5">
-              <span>📋 Детализация</span>
+              <span>📋 Детализация распознавания</span>
               <span id="detailsBadge" class="px-1.5 py-0.5 rounded-full text-[10px] bg-emerald-500/20 text-emerald-300 border border-emerald-400/30"></span>
             </span>
             <svg id="detailsChevron" class="w-3.5 h-3.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
             </svg>
           </button>
-          <div id="detailsContent" class="hidden mt-1.5 space-y-1 text-[11px] max-h-36 overflow-y-auto pr-1">
-            <!-- Populated dynamically -->
-          </div>
+          <div id="detailsContent" class="mt-1.5 space-y-1 text-[11px] max-h-40 overflow-y-auto pr-1"></div>
         </div>
       </section>
 
-      <!-- Right Column: Pricing Table + Total Block -->
+      <!-- Правая колонка: Таблица цен/количества и Итог -->
       <div class="lg:col-span-7 space-y-3">
 
-        <!-- Step 2: Pricing & Quantity Table -->
-        <section class="snow-cap-wrapper glass-card rounded-xl p-3.5 space-y-2.5">
-          <svg class="snow-cap-svg" viewBox="0 0 1200 16" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M0,11 L0,0 L1200,0 L1200,11 C1145,15 1080,6 1005,11 C930,16 855,6 780,11 C705,16 630,6 555,11 C480,16 405,6 330,11 C255,16 180,6 105,11 C55,15 25,8 0,11 Z" fill="#f8fafc" opacity="0.95"/>
+        <!-- Цены и количество -->
+        <section class="glass-card p-3.5 space-y-2.5">
+          <svg class="snow-cap" viewBox="0 0 1200 16" preserveAspectRatio="none" width="100%" height="12" aria-hidden="true">
+            <path d="M0,10 L0,0 L1200,0 L1200,10 C1145,15 1080,5 1005,10 C930,15 855,5 780,10 C705,15 630,5 555,10 C480,15 405,5 330,10 C255,15 180,5 105,10 C55,14 25,7 0,10 Z" fill="#f8fafc" opacity="0.95"></path>
           </svg>
-          <div class="flex items-center justify-between gap-2">
+
+          <div class="flex items-center justify-between gap-2 pt-1">
             <h2 class="text-sm font-bold text-white flex items-center gap-1.5">
               <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold border border-emerald-400/30">2</span>
               Цены и количество
@@ -256,7 +271,6 @@
             </button>
           </div>
 
-          <!-- Column Headers (Desktop) -->
           <div class="hidden sm:grid sm:grid-cols-12 gap-2 px-2.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
             <div class="col-span-4">Тип подарка</div>
             <div class="col-span-3">Цена за 1 (₽)</div>
@@ -264,33 +278,32 @@
             <div class="col-span-2 text-right">Сумма</div>
           </div>
 
-          <!-- Rows -->
           <div class="space-y-2">
-            <!-- Row 1: Огромный -->
-            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center p-2.5 rounded-lg bg-slate-900/60 border border-slate-700/60 hover:border-red-500/35 transition">
+            <!-- Огромный -->
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center p-2.5 rounded-xl bg-slate-900/65 border border-slate-700/60 hover:border-red-500/40 transition">
               <div class="sm:col-span-4 flex items-center gap-2">
-                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-red-700 to-red-900 border border-amber-400/50 flex items-center justify-center text-sm shadow shrink-0" title="Красный цилиндрический подарок с золотыми звёздами">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-red-700 to-red-900 border border-amber-400/50 flex items-center justify-center text-sm shadow shrink-0">
                   ⭐
                 </div>
                 <div class="min-w-0">
                   <div class="font-bold text-white text-xs sm:text-sm leading-tight">Огромный</div>
-                  <div class="text-[10px] text-slate-400 truncate">Красный со звёздами</div>
+                  <div class="text-[10px] text-slate-400 truncate">Красная коробка со звёздами</div>
                 </div>
               </div>
 
               <div class="sm:col-span-3">
-                <label class="block sm:hidden text-[10px] text-slate-400 mb-0.5">Цена за 1 шт. (₽)</label>
+                <label for="priceHuge" class="block sm:hidden text-[10px] text-slate-400 mb-0.5">Цена за 1 шт. (₽)</label>
                 <input id="priceHuge" type="number" min="0" step="any" placeholder="0"
-                  class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950/80 border border-slate-700 focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 outline-none text-white font-semibold text-xs sm:text-sm transition" />
+                  class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950/85 border border-slate-700 focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 outline-none text-white font-semibold text-xs sm:text-sm transition" />
               </div>
 
               <div class="sm:col-span-3">
-                <label class="block sm:hidden text-[10px] text-slate-400 mb-0.5">Количество</label>
+                <label for="qtyHuge" class="block sm:hidden text-[10px] text-slate-400 mb-0.5">Количество</label>
                 <div class="flex items-center gap-1">
                   <button type="button" data-step-target="qtyHuge" data-step="-1"
                     class="w-7 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs border border-slate-700 transition cursor-pointer shrink-0">−</button>
                   <input id="qtyHuge" type="number" min="0" step="1" value="0"
-                    class="w-full px-1.5 py-1.5 text-center rounded-lg bg-slate-950/80 border border-slate-700 focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 outline-none text-white font-bold text-xs sm:text-sm transition" />
+                    class="w-full px-1.5 py-1.5 text-center rounded-lg bg-slate-950/85 border border-slate-700 focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 outline-none text-white font-bold text-xs sm:text-sm transition" />
                   <button type="button" data-step-target="qtyHuge" data-step="1"
                     class="w-7 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs border border-slate-700 transition cursor-pointer shrink-0">+</button>
                 </div>
@@ -302,31 +315,31 @@
               </div>
             </div>
 
-            <!-- Row 2: Большой -->
-            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center p-2.5 rounded-lg bg-slate-900/60 border border-slate-700/60 hover:border-emerald-500/35 transition">
+            <!-- Большой -->
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center p-2.5 rounded-xl bg-slate-900/65 border border-slate-700/60 hover:border-emerald-500/40 transition">
               <div class="sm:col-span-4 flex items-center gap-2">
-                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-slate-100 to-slate-300 border border-emerald-600/60 flex items-center justify-center text-sm shadow shrink-0" title="Белый квадратный подарок с зелёными ёлочками">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-slate-100 to-slate-300 border border-emerald-600/60 flex items-center justify-center text-sm shadow shrink-0">
                   🌲
                 </div>
                 <div class="min-w-0">
                   <div class="font-bold text-white text-xs sm:text-sm leading-tight">Большой</div>
-                  <div class="text-[10px] text-slate-400 truncate">Белый с ёлочками</div>
+                  <div class="text-[10px] text-slate-400 truncate">Белая коробка с ёлочками</div>
                 </div>
               </div>
 
               <div class="sm:col-span-3">
-                <label class="block sm:hidden text-[10px] text-slate-400 mb-0.5">Цена за 1 шт. (₽)</label>
+                <label for="priceLarge" class="block sm:hidden text-[10px] text-slate-400 mb-0.5">Цена за 1 шт. (₽)</label>
                 <input id="priceLarge" type="number" min="0" step="any" placeholder="0"
-                  class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950/80 border border-slate-700 focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 outline-none text-white font-semibold text-xs sm:text-sm transition" />
+                  class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950/85 border border-slate-700 focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 outline-none text-white font-semibold text-xs sm:text-sm transition" />
               </div>
 
               <div class="sm:col-span-3">
-                <label class="block sm:hidden text-[10px] text-slate-400 mb-0.5">Количество</label>
+                <label for="qtyLarge" class="block sm:hidden text-[10px] text-slate-400 mb-0.5">Количество</label>
                 <div class="flex items-center gap-1">
                   <button type="button" data-step-target="qtyLarge" data-step="-1"
                     class="w-7 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs border border-slate-700 transition cursor-pointer shrink-0">−</button>
                   <input id="qtyLarge" type="number" min="0" step="1" value="0"
-                    class="w-full px-1.5 py-1.5 text-center rounded-lg bg-slate-950/80 border border-slate-700 focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 outline-none text-white font-bold text-xs sm:text-sm transition" />
+                    class="w-full px-1.5 py-1.5 text-center rounded-lg bg-slate-950/85 border border-slate-700 focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 outline-none text-white font-bold text-xs sm:text-sm transition" />
                   <button type="button" data-step-target="qtyLarge" data-step="1"
                     class="w-7 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs border border-slate-700 transition cursor-pointer shrink-0">+</button>
                 </div>
@@ -338,60 +351,61 @@
               </div>
             </div>
 
-            <!-- Row 3: Остальные -->
-            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center p-2.5 rounded-lg bg-slate-900/60 border border-slate-700/60 hover:border-sky-500/35 transition">
+            <!-- Остальные -->
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center p-2.5 rounded-xl bg-slate-900/65 border border-slate-700/60 hover:border-sky-500/40 transition">
               <div class="sm:col-span-4 flex items-center gap-2">
-                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-sky-700 to-indigo-900 border border-sky-300/40 flex items-center justify-center text-sm shadow shrink-0" title="Средние, маленькие и обычные подарки">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-sky-700 to-indigo-900 border border-sky-300/40 flex items-center justify-center text-sm shadow shrink-0">
                   🎁
                 </div>
                 <div class="min-w-0">
                   <div class="font-bold text-white text-xs sm:text-sm leading-tight">Остальные</div>
-                  <div class="text-[10px] text-slate-400 truncate">Средние, малые, обычные</div>
+                  <div class="text-[10px] text-slate-400 truncate">Средние, маленькие, обычные</div>
                 </div>
               </div>
 
               <div class="sm:col-span-3">
-                <label class="block sm:hidden text-[10px] text-slate-400 mb-0.5">Цена за 1 шт. (₽)</label>
-                <input id="priceOthers" type="number" min="0" step="any" placeholder="0"
-                  class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950/80 border border-slate-700 focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 outline-none text-white font-semibold text-xs sm:text-sm transition" />
+                <label for="priceOther" class="block sm:hidden text-[10px] text-slate-400 mb-0.5">Цена за 1 шт. (₽)</label>
+                <input id="priceOther" type="number" min="0" step="any" placeholder="0"
+                  class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950/85 border border-slate-700 focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 outline-none text-white font-semibold text-xs sm:text-sm transition" />
               </div>
 
               <div class="sm:col-span-3">
-                <label class="block sm:hidden text-[10px] text-slate-400 mb-0.5">Количество</label>
+                <label for="qtyOther" class="block sm:hidden text-[10px] text-slate-400 mb-0.5">Количество</label>
                 <div class="flex items-center gap-1">
-                  <button type="button" data-step-target="qtyOthers" data-step="-1"
+                  <button type="button" data-step-target="qtyOther" data-step="-1"
                     class="w-7 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs border border-slate-700 transition cursor-pointer shrink-0">−</button>
-                  <input id="qtyOthers" type="number" min="0" step="1" value="0"
-                    class="w-full px-1.5 py-1.5 text-center rounded-lg bg-slate-950/80 border border-slate-700 focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 outline-none text-white font-bold text-xs sm:text-sm transition" />
-                  <button type="button" data-step-target="qtyOthers" data-step="1"
+                  <input id="qtyOther" type="number" min="0" step="1" value="0"
+                    class="w-full px-1.5 py-1.5 text-center rounded-lg bg-slate-950/85 border border-slate-700 focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 outline-none text-white font-bold text-xs sm:text-sm transition" />
+                  <button type="button" data-step-target="qtyOther" data-step="1"
                     class="w-7 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs border border-slate-700 transition cursor-pointer shrink-0">+</button>
                 </div>
               </div>
 
               <div class="sm:col-span-2 flex sm:block items-center justify-between pt-1 sm:pt-0 border-t sm:border-t-0 border-slate-800">
                 <span class="sm:hidden text-[11px] text-slate-400">Сумма:</span>
-                <div id="sumOthers" class="text-right font-bold text-sky-300 text-xs sm:text-sm whitespace-nowrap">0 ₽</div>
+                <div id="sumOther" class="text-right font-bold text-sky-300 text-xs sm:text-sm whitespace-nowrap">0 ₽</div>
               </div>
             </div>
           </div>
 
-          <p class="text-[10px] text-slate-400 text-right leading-none">
-            💡 Цены сохраняются автоматически
+          <p class="text-[10px] text-slate-400 text-right leading-none pt-0.5">
+            💡 Цены сохраняются автоматически в браузере
           </p>
         </section>
 
-        <!-- Step 3: Total Cost Display with Snow Cap -->
-        <section class="snow-cap-wrapper glass-card rounded-xl px-3.5 py-3.5 bg-gradient-to-br from-slate-900/90 via-sky-950/50 to-emerald-950/40 border border-sky-400/25">
-          <svg class="snow-cap-svg" viewBox="0 0 1200 16" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M0,11 L0,0 L1200,0 L1200,11 C1150,15 1090,6 1020,11 C950,16 880,6 810,11 C740,16 670,6 600,11 C530,16 460,6 390,11 C320,16 250,6 180,11 C110,16 50,7 0,11 Z" fill="#f8fafc" opacity="0.97"/>
+        <!-- Итоговый блок -->
+        <section class="glass-card px-4 py-3.5 border border-sky-400/25"
+          style="background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(12, 74, 110, 0.45), rgba(6, 78, 59, 0.4));">
+          <svg class="snow-cap" viewBox="0 0 1200 16" preserveAspectRatio="none" width="100%" height="12" aria-hidden="true">
+            <path d="M0,10 L0,0 L1200,0 L1200,10 C1150,15 1090,5 1020,10 C950,15 880,5 810,10 C740,15 670,5 600,10 C530,15 460,5 390,10 C320,15 250,5 180,10 C110,15 50,6 0,10 Z" fill="#f8fafc" opacity="0.96"></path>
           </svg>
 
-          <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
             <div>
               <div class="text-[10px] uppercase tracking-wider font-semibold text-sky-300">
                 Общая стоимость всех подарков
               </div>
-              <div id="totalCost" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-tight drop-shadow">
+              <div id="totalCost" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-tight">
                 0 ₽
               </div>
             </div>
@@ -412,303 +426,401 @@
       </div>
     </div>
 
-    <footer class="text-center text-[10px] text-slate-500 pb-1">
+    <footer class="text-center text-[10px] text-slate-500 pb-2">
       Калькулятор подарков STALCRAFT: X • Событие «Ёлочка»
     </footer>
-  </div>
+  </main>
 
   <script>
-    // =========================================================================
-    // 1. State & DOM Elements
-    // =========================================================================
-    const STORAGE_KEY_PRICES = 'stalcraft_x_gift_prices_v1';
-    const STORAGE_KEY_SNOW = 'stalcraft_x_snow_enabled_v1';
+    (() => {
+      // =========================================================================
+      // 1. Константы и состояние
+      // =========================================================================
+      const apiKey = ""; // Встроенный ключ среды предпросмотра (оставьте пустым)
+      const STORAGE_KEY_PRICES = 'stalcraft_x_gift_prices_v2';
+      const STORAGE_KEY_SNOW = 'stalcraft_x_snow_enabled_v2';
+      const STORAGE_KEY_API = 'stalcraft_x_gemini_api_key_v2';
 
-    let currentBase64Data = null;
-    let currentMimeType = 'image/png';
-    let snowEnabled = true;
+      let currentBase64Data = null;
+      let currentMimeType = 'image/png';
+      let snowEnabled = true;
+      let snowAnimId = null;
 
-    const el = {
-      dropzone: document.getElementById('dropzone'),
-      fileInput: document.getElementById('fileInput'),
-      previewContainer: document.getElementById('previewContainer'),
-      previewImage: document.getElementById('previewImage'),
-      loadingOverlay: document.getElementById('loadingOverlay'),
-      removeImageCrossBtn: document.getElementById('removeImageCrossBtn'),
-      removeImageBtn: document.getElementById('removeImageBtn'),
-      reanalyzeBtn: document.getElementById('reanalyzeBtn'),
+      const el = {
+        dropzone: document.getElementById('dropzone'),
+        fileInput: document.getElementById('fileInput'),
+        previewContainer: document.getElementById('previewContainer'),
+        previewImage: document.getElementById('previewImage'),
+        loadingOverlay: document.getElementById('loadingOverlay'),
+        removeImageCrossBtn: document.getElementById('removeImageCrossBtn'),
+        removeImageBtn: document.getElementById('removeImageBtn'),
+        analyzeBtn: document.getElementById('analyzeBtn'),
 
-      statusBanner: document.getElementById('statusBanner'),
-      statusBannerIcon: document.getElementById('statusBannerIcon'),
-      statusBannerText: document.getElementById('statusBannerText'),
-      closeBannerBtn: document.getElementById('closeBannerBtn'),
+        statusBanner: document.getElementById('statusBanner'),
+        statusBannerIcon: document.getElementById('statusBannerIcon'),
+        statusBannerText: document.getElementById('statusBannerText'),
+        closeBannerBtn: document.getElementById('closeBannerBtn'),
 
-      detailsPanel: document.getElementById('detailsPanel'),
-      toggleDetailsBtn: document.getElementById('toggleDetailsBtn'),
-      detailsChevron: document.getElementById('detailsChevron'),
-      detailsBadge: document.getElementById('detailsBadge'),
-      detailsContent: document.getElementById('detailsContent'),
+        detailsPanel: document.getElementById('detailsPanel'),
+        toggleDetailsBtn: document.getElementById('toggleDetailsBtn'),
+        detailsChevron: document.getElementById('detailsChevron'),
+        detailsBadge: document.getElementById('detailsBadge'),
+        detailsContent: document.getElementById('detailsContent'),
 
-      priceHuge: document.getElementById('priceHuge'),
-      priceLarge: document.getElementById('priceLarge'),
-      priceOthers: document.getElementById('priceOthers'),
+        priceHuge: document.getElementById('priceHuge'),
+        priceLarge: document.getElementById('priceLarge'),
+        priceOther: document.getElementById('priceOther'),
 
-      qtyHuge: document.getElementById('qtyHuge'),
-      qtyLarge: document.getElementById('qtyLarge'),
-      qtyOthers: document.getElementById('qtyOthers'),
+        qtyHuge: document.getElementById('qtyHuge'),
+        qtyLarge: document.getElementById('qtyLarge'),
+        qtyOther: document.getElementById('qtyOther'),
 
-      sumHuge: document.getElementById('sumHuge'),
-      sumLarge: document.getElementById('sumLarge'),
-      sumOthers: document.getElementById('sumOthers'),
+        sumHuge: document.getElementById('sumHuge'),
+        sumLarge: document.getElementById('sumLarge'),
+        sumOther: document.getElementById('sumOther'),
 
-      totalCost: document.getElementById('totalCost'),
-      totalQty: document.getElementById('totalQty'),
-      totalWeight: document.getElementById('totalWeight'),
-      resetCountsBtn: document.getElementById('resetCountsBtn'),
+        totalCost: document.getElementById('totalCost'),
+        totalQty: document.getElementById('totalQty'),
+        totalWeight: document.getElementById('totalWeight'),
+        resetCountsBtn: document.getElementById('resetCountsBtn'),
 
-      toggleSnowBtn: document.getElementById('toggleSnowBtn'),
-      snowIcon: document.getElementById('snowIcon'),
-      snowText: document.getElementById('snowText'),
-      snowCanvas: document.getElementById('snowCanvas')
-    };
+        toggleSnowBtn: document.getElementById('toggleSnowBtn'),
+        snowIcon: document.getElementById('snowIcon'),
+        snowText: document.getElementById('snowText'),
+        snowCanvas: document.getElementById('snowCanvas'),
 
-    // =========================================================================
-    // 2. Utility Functions & Banner Notifications
-    // =========================================================================
-    function formatNumber(num) {
-      const safeNum = Number.isFinite(num) ? num : 0;
-      return safeNum.toLocaleString('ru-RU', { maximumFractionDigits: 2 });
-    }
-
-    function showBanner(message, type = 'info') {
-      const styles = {
-        info: 'bg-sky-950/80 border-sky-500/40 text-sky-200',
-        success: 'bg-emerald-950/80 border-emerald-500/40 text-emerald-200',
-        error: 'bg-rose-950/80 border-rose-500/40 text-rose-200',
-        warning: 'bg-amber-950/80 border-amber-500/40 text-amber-200'
+        toggleApiKeyBtn: document.getElementById('toggleApiKeyBtn'),
+        apiKeyStatusDot: document.getElementById('apiKeyStatusDot'),
+        apiKeyPanel: document.getElementById('apiKeyPanel'),
+        apiKeyInput: document.getElementById('apiKeyInput'),
+        toggleApiKeyVisibilityBtn: document.getElementById('toggleApiKeyVisibilityBtn'),
+        saveApiKeyBtn: document.getElementById('saveApiKeyBtn'),
+        clearApiKeyBtn: document.getElementById('clearApiKeyBtn')
       };
-      const icons = { info: 'ℹ️', success: '✅', error: '⚠️', warning: '⚠️' };
-      el.statusBanner.className = `rounded-xl px-4 py-3 text-sm font-medium border flex items-center justify-between gap-3 transition-all ${styles[type] || styles.info}`;
-      el.statusBannerIcon.textContent = icons[type] || 'ℹ️';
-      el.statusBannerText.textContent = message;
-      el.statusBanner.classList.remove('hidden');
-    }
 
-    function hideBanner() {
-      el.statusBanner.classList.add('hidden');
-    }
-
-    el.closeBannerBtn.addEventListener('click', hideBanner);
-
-    // =========================================================================
-    // 3. Pricing, Quantity & LocalStorage Persistence
-    // =========================================================================
-    function loadSavedPrices() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY_PRICES);
-        if (!raw) return;
-        const saved = JSON.parse(raw);
-        if (saved.huge !== undefined) el.priceHuge.value = saved.huge;
-        if (saved.large !== undefined) el.priceLarge.value = saved.large;
-        if (saved.others !== undefined) el.priceOthers.value = saved.others;
-      } catch (e) {
-        // Ignore storage errors
+      // =========================================================================
+      // 2. Утилиты и уведомления
+      // =========================================================================
+      function formatNumber(num) {
+        const safeNum = Number.isFinite(num) ? num : 0;
+        return safeNum.toLocaleString('ru-RU', { maximumFractionDigits: 2 });
       }
-    }
 
-    function savePrices() {
-      try {
-        localStorage.setItem(STORAGE_KEY_PRICES, JSON.stringify({
-          huge: el.priceHuge.value,
-          large: el.priceLarge.value,
-          others: el.priceOthers.value
-        }));
-      } catch (e) {
-        // Ignore storage errors
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
       }
-    }
 
-    function recalculateTotals() {
-      const pHuge = Math.max(0, parseFloat(el.priceHuge.value) || 0);
-      const pLarge = Math.max(0, parseFloat(el.priceLarge.value) || 0);
-      const pOthers = Math.max(0, parseFloat(el.priceOthers.value) || 0);
+      function showBanner(message, type = 'info') {
+        const styles = {
+          info: 'bg-sky-950/85 border-sky-500/40 text-sky-200',
+          success: 'bg-emerald-950/85 border-emerald-500/40 text-emerald-200',
+          error: 'bg-rose-950/85 border-rose-500/40 text-rose-200',
+          warning: 'bg-amber-950/85 border-amber-500/40 text-amber-200'
+        };
+        const icons = { info: 'ℹ️', success: '✅', error: '⚠️', warning: '⚠️' };
+        el.statusBanner.className = `rounded-xl px-3.5 py-2.5 text-xs font-medium border flex items-center justify-between gap-2 ${styles[type] || styles.info}`;
+        el.statusBannerIcon.textContent = icons[type] || 'ℹ️';
+        el.statusBannerText.textContent = message;
+        el.statusBanner.classList.remove('hidden');
+      }
 
-      const qHuge = Math.max(0, parseInt(el.qtyHuge.value, 10) || 0);
-      const qLarge = Math.max(0, parseInt(el.qtyLarge.value, 10) || 0);
-      const qOthers = Math.max(0, parseInt(el.qtyOthers.value, 10) || 0);
+      function hideBanner() {
+        el.statusBanner.classList.add('hidden');
+      }
 
-      const sHuge = pHuge * qHuge;
-      const sLarge = pLarge * qLarge;
-      const sOthers = pOthers * qOthers;
+      el.closeBannerBtn.addEventListener('click', hideBanner);
 
-      el.sumHuge.textContent = `${formatNumber(sHuge)} ₽`;
-      el.sumLarge.textContent = `${formatNumber(sLarge)} ₽`;
-      el.sumOthers.textContent = `${formatNumber(sOthers)} ₽`;
+      // =========================================================================
+      // 3. Расчёт стоимости, веса и сохранение цен
+      // =========================================================================
+      function recalculateTotals() {
+        const pHuge = Math.max(0, parseFloat(el.priceHuge.value) || 0);
+        const pLarge = Math.max(0, parseFloat(el.priceLarge.value) || 0);
+        const pOther = Math.max(0, parseFloat(el.priceOther.value) || 0);
 
-      const totalCost = sHuge + sLarge + sOthers;
-      const totalQty = qHuge + qLarge + qOthers;
-      const totalWeightKg = Math.round(totalQty * 0.2 * 10) / 10;
+        const qHuge = Math.max(0, parseInt(el.qtyHuge.value, 10) || 0);
+        const qLarge = Math.max(0, parseInt(el.qtyLarge.value, 10) || 0);
+        const qOther = Math.max(0, parseInt(el.qtyOther.value, 10) || 0);
 
-      el.totalCost.textContent = `${formatNumber(totalCost)} ₽`;
-      el.totalQty.textContent = `${formatNumber(totalQty)} шт.`;
-      el.totalWeight.textContent = `${formatNumber(totalWeightKg)} кг`;
+        const sHuge = pHuge * qHuge;
+        const sLarge = pLarge * qLarge;
+        const sOther = pOther * qOther;
 
-      savePrices();
-    }
+        const totalMoney = sHuge + sLarge + sOther;
+        const totalItems = qHuge + qLarge + qOther;
+        const weightKg = totalItems * 0.2;
 
-    [el.priceHuge, el.priceLarge, el.priceOthers, el.qtyHuge, el.qtyLarge, el.qtyOthers].forEach(input => {
-      input.addEventListener('input', recalculateTotals);
-    });
+        el.sumHuge.textContent = `${formatNumber(sHuge)} ₽`;
+        el.sumLarge.textContent = `${formatNumber(sLarge)} ₽`;
+        el.sumOther.textContent = `${formatNumber(sOther)} ₽`;
 
-    // +/- step buttons
-    document.querySelectorAll('[data-step-target]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const targetId = btn.getAttribute('data-step-target');
-        const step = parseInt(btn.getAttribute('data-step'), 10);
-        const input = document.getElementById(targetId);
-        if (!input) return;
-        const current = Math.max(0, parseInt(input.value, 10) || 0);
-        input.value = Math.max(0, current + step);
+        el.totalCost.textContent = `${formatNumber(totalMoney)} ₽`;
+        el.totalQty.textContent = `${formatNumber(totalItems)} шт.`;
+        el.totalWeight.textContent = `${formatNumber(Number(weightKg.toFixed(1)))} кг`;
+      }
+
+      function loadSavedPrices() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY_PRICES);
+          if (!raw) return;
+          const saved = JSON.parse(raw);
+          if (saved.huge !== undefined) el.priceHuge.value = saved.huge;
+          if (saved.large !== undefined) el.priceLarge.value = saved.large;
+          if (saved.other !== undefined) el.priceOther.value = saved.other;
+        } catch (e) {
+          // Игнорируем ошибки доступа к localStorage
+        }
+      }
+
+      function savePrices() {
+        try {
+          localStorage.setItem(STORAGE_KEY_PRICES, JSON.stringify({
+            huge: el.priceHuge.value,
+            large: el.priceLarge.value,
+            other: el.priceOther.value
+          }));
+        } catch (e) {
+          // Игнорируем ошибки доступа к localStorage
+        }
+      }
+
+      [el.priceHuge, el.priceLarge, el.priceOther].forEach(input => {
+        input.addEventListener('input', () => {
+          savePrices();
+          recalculateTotals();
+        });
+      });
+
+      [el.qtyHuge, el.qtyLarge, el.qtyOther].forEach(input => {
+        input.addEventListener('input', recalculateTotals);
+      });
+
+      document.querySelectorAll('[data-step-target]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-step-target');
+          const step = parseInt(btn.getAttribute('data-step'), 10);
+          const input = document.getElementById(targetId);
+          if (!input) return;
+          const current = Math.max(0, parseInt(input.value, 10) || 0);
+          input.value = Math.max(0, current + step);
+          recalculateTotals();
+        });
+      });
+
+      el.resetCountsBtn.addEventListener('click', () => {
+        el.qtyHuge.value = 0;
+        el.qtyLarge.value = 0;
+        el.qtyOther.value = 0;
+        el.detailsPanel.classList.add('hidden');
+        el.detailsContent.innerHTML = '';
         recalculateTotals();
       });
-    });
 
-    el.resetCountsBtn.addEventListener('click', () => {
-      el.qtyHuge.value = 0;
-      el.qtyLarge.value = 0;
-      el.qtyOthers.value = 0;
-      el.detailsPanel.classList.add('hidden');
-      el.detailsContent.innerHTML = '';
-      recalculateTotals();
-    });
-
-    // =========================================================================
-    // 4. Image Handling (Click, Drag & Drop, Ctrl+V Paste, Remove)
-    // =========================================================================
-    function handleImageFile(file) {
-      if (!file || !file.type.startsWith('image/')) {
-        showBanner('Пожалуйста, загрузите изображение (PNG, JPG, WEBP).', 'warning');
-        return;
+      // =========================================================================
+      // 4. Работа с API ключом (localStorage)
+      // =========================================================================
+      function getStoredApiKey() {
+        try {
+          return (localStorage.getItem(STORAGE_KEY_API) || '').trim();
+        } catch (e) {
+          return '';
+        }
       }
 
-      const reader = new FileReader();
-      reader.onload = async (e) => {
-        const dataUrl = e.target.result;
-        const match = dataUrl.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/);
-        if (!match) {
-          showBanner('Не удалось прочитать изображение. Попробуйте другое фото.', 'error');
+      function getEffectiveApiKey() {
+        const stored = getStoredApiKey();
+        return stored || apiKey;
+      }
+
+      function updateApiKeyIndicator() {
+        const hasKey = Boolean(getStoredApiKey());
+        el.apiKeyStatusDot.className = hasKey
+          ? 'w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.85)]'
+          : 'w-2 h-2 rounded-full bg-slate-500';
+      }
+
+      function openApiKeyPanel(highlight = false) {
+        el.apiKeyPanel.classList.remove('hidden');
+        el.apiKeyInput.value = getStoredApiKey();
+        if (highlight) {
+          el.apiKeyPanel.classList.remove('border-sky-500/35');
+          el.apiKeyPanel.classList.add('border-amber-400/80', 'ring-2', 'ring-amber-400/30');
+          el.apiKeyInput.focus();
+        }
+      }
+
+      function clearApiKeyHighlight() {
+        el.apiKeyPanel.classList.remove('border-amber-400/80', 'ring-2', 'ring-amber-400/30');
+        el.apiKeyPanel.classList.add('border-sky-500/35');
+      }
+
+      el.toggleApiKeyBtn.addEventListener('click', () => {
+        const isHidden = el.apiKeyPanel.classList.toggle('hidden');
+        if (!isHidden) {
+          el.apiKeyInput.value = getStoredApiKey();
+          clearApiKeyHighlight();
+        }
+      });
+
+      el.toggleApiKeyVisibilityBtn.addEventListener('click', () => {
+        el.apiKeyInput.type = el.apiKeyInput.type === 'password' ? 'text' : 'password';
+      });
+
+      el.saveApiKeyBtn.addEventListener('click', () => {
+        const key = el.apiKeyInput.value.trim();
+        try {
+          if (key) {
+            localStorage.setItem(STORAGE_KEY_API, key);
+            showBanner('Gemini API ключ сохранён в браузере.', 'success');
+          } else {
+            localStorage.removeItem(STORAGE_KEY_API);
+            showBanner('Ключ очищен.', 'info');
+          }
+        } catch (e) {
+          showBanner('Не удалось сохранить ключ в localStorage.', 'error');
+        }
+        clearApiKeyHighlight();
+        updateApiKeyIndicator();
+        el.apiKeyPanel.classList.add('hidden');
+      });
+
+      el.clearApiKeyBtn.addEventListener('click', () => {
+        el.apiKeyInput.value = '';
+        try {
+          localStorage.removeItem(STORAGE_KEY_API);
+        } catch (e) {}
+        clearApiKeyHighlight();
+        updateApiKeyIndicator();
+        showBanner('Gemini API ключ удалён из браузера.', 'info');
+      });
+
+      // =========================================================================
+      // 5. Загрузка скриншота (клик, drag-and-drop, Ctrl+V)
+      // =========================================================================
+      function handleImageFile(file) {
+        if (!file || !file.type.startsWith('image/')) {
+          showBanner('Пожалуйста, загрузите изображение (PNG, JPG, WEBP).', 'warning');
           return;
         }
-        currentMimeType = match[1];
-        currentBase64Data = match[2];
 
-        el.previewImage.src = dataUrl;
-        el.dropzone.classList.add('hidden');
-        el.previewContainer.classList.remove('hidden');
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const dataUrl = String(e.target.result || '');
+          const match = dataUrl.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/);
+          if (!match) {
+            showBanner('Не удалось прочитать изображение. Попробуйте другой файл.', 'error');
+            return;
+          }
+          currentMimeType = match[1];
+          currentBase64Data = match[2];
+
+          el.previewImage.src = dataUrl;
+          el.dropzone.classList.add('hidden');
+          el.previewContainer.classList.remove('hidden');
+          el.detailsPanel.classList.add('hidden');
+          el.detailsContent.innerHTML = '';
+          showBanner('Скриншот загружен! Нажмите «Распознать подарки».', 'info');
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function clearScreenshot() {
+        currentBase64Data = null;
+        el.previewImage.src = '';
+        el.fileInput.value = '';
+        el.previewContainer.classList.add('hidden');
+        el.dropzone.classList.remove('hidden');
+        el.loadingOverlay.classList.add('hidden');
+        el.detailsPanel.classList.add('hidden');
+        el.detailsContent.innerHTML = '';
         hideBanner();
+      }
 
-        await analyzeScreenshotWithGemini(currentBase64Data, currentMimeType);
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function clearScreenshot() {
-      currentBase64Data = null;
-      el.previewImage.src = '';
-      el.fileInput.value = '';
-      el.previewContainer.classList.add('hidden');
-      el.dropzone.classList.remove('hidden');
-      el.loadingOverlay.classList.add('hidden');
-      el.detailsPanel.classList.add('hidden');
-      el.detailsContent.innerHTML = '';
-      hideBanner();
-    }
-
-    el.dropzone.addEventListener('click', () => el.fileInput.click());
-    el.fileInput.addEventListener('change', (e) => {
-      const file = e.target.files?.[0];
-      if (file) handleImageFile(file);
-    });
-
-    // Drag & Drop
-    ['dragenter', 'dragover'].forEach(evtName => {
-      el.dropzone.addEventListener(evtName, (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        el.dropzone.classList.add('dropzone-active');
+      el.dropzone.addEventListener('click', () => el.fileInput.click());
+      el.fileInput.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (file) handleImageFile(file);
       });
-    });
-    ['dragleave', 'drop'].forEach(evtName => {
-      el.dropzone.addEventListener(evtName, (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        el.dropzone.classList.remove('dropzone-active');
-      });
-    });
-    el.dropzone.addEventListener('drop', (e) => {
-      const file = e.dataTransfer?.files?.[0];
-      if (file) handleImageFile(file);
-    });
 
-    // Ctrl+V Paste anywhere on the page
-    document.addEventListener('paste', (e) => {
-      const items = e.clipboardData?.items;
-      if (!items) return;
-      for (const item of items) {
-        if (item.type.startsWith('image/')) {
-          const file = item.getAsFile();
-          if (file) {
-            handleImageFile(file);
-            break;
+      ['dragenter', 'dragover'].forEach(evtName => {
+        el.dropzone.addEventListener(evtName, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          el.dropzone.classList.add('dropzone-active');
+        });
+      });
+
+      ['dragleave', 'drop'].forEach(evtName => {
+        el.dropzone.addEventListener(evtName, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          el.dropzone.classList.remove('dropzone-active');
+        });
+      });
+
+      el.dropzone.addEventListener('drop', (e) => {
+        const file = e.dataTransfer?.files?.[0];
+        if (file) handleImageFile(file);
+      });
+
+      document.addEventListener('paste', (e) => {
+        const items = e.clipboardData?.items;
+        if (!items) return;
+        for (const item of items) {
+          if (item.type.startsWith('image/')) {
+            const file = item.getAsFile();
+            if (file) {
+              handleImageFile(file);
+              break;
+            }
           }
         }
-      }
-    });
+      });
 
-    el.removeImageCrossBtn.addEventListener('click', clearScreenshot);
-    el.removeImageBtn.addEventListener('click', clearScreenshot);
-    el.reanalyzeBtn.addEventListener('click', () => {
-      if (currentBase64Data) {
-        analyzeScreenshotWithGemini(currentBase64Data, currentMimeType);
-      }
-    });
+      el.removeImageCrossBtn.addEventListener('click', clearScreenshot);
+      el.removeImageBtn.addEventListener('click', clearScreenshot);
+      el.analyzeBtn.addEventListener('click', () => {
+        if (currentBase64Data) {
+          analyzeScreenshotWithGemini(currentBase64Data, currentMimeType);
+        }
+      });
 
-    el.toggleDetailsBtn.addEventListener('click', () => {
-      const isHidden = el.detailsContent.classList.toggle('hidden');
-      el.detailsChevron.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(180deg)';
-    });
+      el.toggleDetailsBtn.addEventListener('click', () => {
+        const isHidden = el.detailsContent.classList.toggle('hidden');
+        el.detailsChevron.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(180deg)';
+      });
 
-    // =========================================================================
-    // 5. Gemini API Analysis (with exponential backoff & strict verification)
-    // =========================================================================
-    const ANALYSIS_PROMPT = `You are a high-precision OCR and inventory analyzer for the game STALCRAFT: X (New Year "Ёлочка" event).
+      // =========================================================================
+      // 6. Распознавание подарков через Gemini API
+      // =========================================================================
+      const ANALYSIS_PROMPT = `You are a high-precision OCR and inventory analyzer for the game STALCRAFT: X (New Year "Ёлочка" event).
 Analyze this inventory screenshot carefully regardless of layout or gift arrangement.
 
-**Gift Visual Identification:**
-- **huge (Огромный подарок)**: Large 2x2 red cylindrical box with yellow/gold stars and gold ribbon/bow. Text on card may say "Огромный подарок".
-- **large (Большой подарок)**: Large 2x2 white square box with green pine tree pattern and green ribbon/bow. Text on card may say "Большой подарок".
-- **others (Остальные - combined sum of Medium, Small, Regular)**:
-  - Kraft paper bag with a drawn Christmas tree (Обычный подарок / Small/Regular).
-  - Blue rectangular box with snowflakes and gold ribbon (Средний подарок).
-  - Brown/tan rectangular cardboard box with red ribbon (Маленький/Обычный подарок).
-  - Any other smaller gift box/bag in the inventory.
+Visual gift types:
+- "huge" (Огромный подарок): Red cylindrical box with yellow/gold stars and gold ribbon/bow.
+- "large" (Большой подарок): White square box with green pine trees and green ribbon/bow.
+- "other" (Остальные — combined sum of Medium, Small, Regular): Kraft paper bag with a drawn Christmas tree, blue box with snowflakes and gold ribbon, brown cardboard box with red ribbon, or any other smaller gift.
 
-**CRITICAL Counting & Cross-Verification Rules:**
-1. Look at the **top-right corner** of each item slot for the count (e.g., \`29x\`, \`34x\`, \`91x\`, \`80x\`, \`107x\`).
-2. **DO NOT read the letter \`x\` as a digit** (e.g., \`50x\` is **50**, NOT 500; \`29x\` is **29**, NOT 290). Only extract the integer before \`x\`.
-3. **Weight Cross-Check**: Every single gift of ANY type weighs **EXACTLY 200 grams (0.2 kg)**. Look at the bottom-left corner of each slot for the weight (e.g., \`5,8 кг\` / \`5.8 kg\` ÷ 0.2 = 29; \`6,8 кг\` ÷ 0.2 = 34; \`18,2 кг\` ÷ 0.2 = 91; \`16 кг\` ÷ 0.2 = 80; \`21,4 кг\` ÷ 0.2 = 107).
-4. Compare \`count_from_x\` with \`weight_kg / 0.2\`. If the top-right number is slightly blurry or ambiguous, use the weight calculation to verify and determine the exact true integer!
-5. Sum up all slots belonging to each category (huge, large, others).
+CRITICAL RULES:
+1. Read the integer in the TOP-RIGHT corner of each gift slot before the letter "x" (e.g., "50x" = 50, NOT 500; "29x" = 29, NOT 290). Do NOT treat "x" as a digit "0".
+2. Weight cross-check: EVERY gift of ANY type weighs EXACTLY 200 grams (0.2 kg). Read the weight in the BOTTOM-LEFT corner (e.g., "5,8 кг" / 0.2 = 29; "18,2 кг" / 0.2 = 91; "16 кг" / 0.2 = 80; "21,4 кг" / 0.2 = 107).
+3. Compare count before "x" with weight_kg / 0.2. If the count text is blurry or ambiguous, use the weight calculation to verify the exact integer.
+4. Sum all slots into "huge", "large", and "other".
 
-Return ONLY strict JSON matching the schema:
+Return strict JSON matching this exact structure:
 {
   "huge": number,
   "large": number,
-  "others": number,
+  "other": number,
   "details": [
     {
-      "category": "huge" | "large" | "others",
-      "label": "Short Russian name of gift slot",
+      "category": "huge" | "large" | "other",
+      "label": "Short Russian name",
       "raw_count_text": "e.g. 29x",
       "weight_text": "e.g. 5,8 кг",
       "verified_count": number,
@@ -717,247 +829,256 @@ Return ONLY strict JSON matching the schema:
   ]
 }`;
 
-    async function fetchWithBackoff(url, options, maxRetries = 4) {
-      let delay = 1000;
-      for (let attempt = 0; attempt <= maxRetries; attempt++) {
-        const response = await fetch(url, options);
-        if (response.status !== 429 && response.status < 500) {
-          return response;
-        }
-        if (attempt === maxRetries) {
-          return response;
-        }
-        await new Promise(resolve => setTimeout(resolve, delay));
-        delay *= 2;
-      }
-    }
-
-    async function analyzeScreenshotWithGemini(base64Data, mimeType) {
-      el.loadingOverlay.classList.remove('hidden');
-      el.reanalyzeBtn.disabled = true;
-
-      try {
-        const apiKey = "";
-        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-
-        const payload = {
-          contents: [
-            {
-              role: "user",
-              parts: [
-                { text: ANALYSIS_PROMPT },
-                {
-                  inlineData: {
-                    mimeType: mimeType,
-                    data: base64Data
-                  }
-                }
-              ]
-            }
-          ],
-          generationConfig: {
-            responseMimeType: "application/json",
-            responseSchema: {
-              type: "OBJECT",
-              properties: {
-                huge: { type: "INTEGER" },
-                large: { type: "INTEGER" },
-                others: { type: "INTEGER" },
-                details: {
-                  type: "ARRAY",
-                  items: {
-                    type: "OBJECT",
-                    properties: {
-                      category: { type: "STRING" },
-                      label: { type: "STRING" },
-                      raw_count_text: { type: "STRING" },
-                      weight_text: { type: "STRING" },
-                      verified_count: { type: "INTEGER" },
-                      weight_match: { type: "BOOLEAN" }
-                    },
-                    required: ["category", "label", "raw_count_text", "weight_text", "verified_count", "weight_match"]
-                  }
-                }
-              },
-              required: ["huge", "large", "others", "details"]
-            }
+      async function fetchWithBackoff(url, options, maxRetries = 3) {
+        let delay = 1000;
+        for (let attempt = 0; attempt <= maxRetries; attempt++) {
+          const response = await fetch(url, options);
+          if (response.status !== 429 && response.status < 500) {
+            return response;
           }
+          if (attempt === maxRetries) {
+            return response;
+          }
+          await new Promise(resolve => setTimeout(resolve, delay));
+          delay *= 2;
+        }
+      }
+
+      async function analyzeScreenshotWithGemini(base64Data, mimeType) {
+        const effectiveKey = getEffectiveApiKey();
+        el.loadingOverlay.classList.remove('hidden');
+        el.analyzeBtn.disabled = true;
+
+        try {
+          const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(effectiveKey)}`;
+          const payload = {
+            contents: [
+              {
+                role: 'user',
+                parts: [
+                  { text: ANALYSIS_PROMPT },
+                  {
+                    inlineData: {
+                      mimeType,
+                      data: base64Data
+                    }
+                  }
+                ]
+              }
+            ],
+            generationConfig: {
+              responseMimeType: 'application/json',
+              responseSchema: {
+                type: 'OBJECT',
+                properties: {
+                  huge: { type: 'INTEGER' },
+                  large: { type: 'INTEGER' },
+                  other: { type: 'INTEGER' },
+                  details: {
+                    type: 'ARRAY',
+                    items: {
+                      type: 'OBJECT',
+                      properties: {
+                        category: { type: 'STRING' },
+                        label: { type: 'STRING' },
+                        raw_count_text: { type: 'STRING' },
+                        weight_text: { type: 'STRING' },
+                        verified_count: { type: 'INTEGER' },
+                        weight_match: { type: 'BOOLEAN' }
+                      },
+                      required: ['category', 'label', 'raw_count_text', 'weight_text', 'verified_count', 'weight_match']
+                    }
+                  }
+                },
+                required: ['huge', 'large', 'other', 'details']
+              }
+            }
+          };
+
+          const response = await fetchWithBackoff(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+
+          if (!response.ok) {
+            if (response.status === 401 || response.status === 403 || (response.status === 400 && !effectiveKey)) {
+              openApiKeyPanel(true);
+              showBanner(
+                effectiveKey
+                  ? `Ошибка авторизации (${response.status}). Проверьте ваш Gemini API ключ.`
+                  : 'Не указан Gemini API ключ. Вставьте ключ в поле выше (актуально для GitHub Pages).',
+                'warning'
+              );
+              return;
+            }
+            if (response.status === 429) {
+              showBanner('Превышен лимит запросов к Gemini API (429). Подождите немного и попробуйте снова.', 'warning');
+              return;
+            }
+            throw new Error(`HTTP ${response.status}`);
+          }
+
+          const result = await response.json();
+          const jsonText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!jsonText) {
+            throw new Error('Пустой ответ от ИИ');
+          }
+
+          const parsed = JSON.parse(jsonText);
+          const hugeVal = Math.max(0, parseInt(parsed.huge, 10) || 0);
+          const largeVal = Math.max(0, parseInt(parsed.large, 10) || 0);
+          const otherVal = Math.max(0, parseInt(parsed.other, 10) || 0);
+
+          el.qtyHuge.value = hugeVal;
+          el.qtyLarge.value = largeVal;
+          el.qtyOther.value = otherVal;
+
+          recalculateTotals();
+          renderDetailsBreakdown(parsed.details || []);
+
+          const totalFound = hugeVal + largeVal + otherVal;
+          if (totalFound > 0) {
+            showBanner(`Распознано: ${formatNumber(totalFound)} шт. (Огромных: ${hugeVal}, Больших: ${largeVal}, Остальных: ${otherVal})`, 'success');
+          } else {
+            showBanner('Подарки не найдены. Проверьте чёткость скриншота или введите количество вручную.', 'warning');
+          }
+        } catch (err) {
+          const msg = err?.message || 'сетевая ошибка';
+          showBanner(`Ошибка при обращении к ИИ (${msg}). Проверьте интернет, ключ или введите количество вручную.`, 'error');
+        } finally {
+          el.loadingOverlay.classList.add('hidden');
+          el.analyzeBtn.disabled = false;
+        }
+      }
+
+      function renderDetailsBreakdown(details) {
+        if (!Array.isArray(details) || details.length === 0) {
+          el.detailsPanel.classList.add('hidden');
+          return;
+        }
+
+        el.detailsContent.innerHTML = '';
+        let matchedCount = 0;
+
+        const catBadges = {
+          huge: '<span class="px-1.5 py-0.5 rounded bg-red-500/20 text-red-300 border border-red-500/30">Огромный</span>',
+          large: '<span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Большой</span>',
+          other: '<span class="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/30">Остальные</span>'
         };
 
-        const response = await fetchWithBackoff(apiUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
+        details.forEach(item => {
+          if (item.weight_match) matchedCount++;
+          const row = document.createElement('div');
+          row.className = 'flex flex-wrap items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-slate-900/75 border border-slate-800';
+          const statusText = item.weight_match
+            ? `<span class="text-emerald-400 font-semibold">${escapeHtml(item.raw_count_text)} = ${escapeHtml(item.weight_text)} ✓</span>`
+            : `<span class="text-amber-300 font-semibold">${escapeHtml(item.raw_count_text)} / ${escapeHtml(item.weight_text)} → ${escapeHtml(item.verified_count)} шт.</span>`;
+
+          row.innerHTML = `
+            <div class="flex items-center gap-1.5">
+              ${catBadges[item.category] || catBadges.other}
+              <span class="text-slate-200 font-medium">${escapeHtml(item.label || 'Подарок')}</span>
+            </div>
+            <div>${statusText}</div>
+          `;
+          el.detailsContent.appendChild(row);
         });
 
-        if (!response.ok) {
-          throw new Error(`HTTP ${response.status}`);
+        el.detailsBadge.textContent = `${matchedCount}/${details.length} по весу`;
+        el.detailsContent.classList.remove('hidden');
+        el.detailsChevron.style.transform = 'rotate(180deg)';
+        el.detailsPanel.classList.remove('hidden');
+      }
+
+      // =========================================================================
+      // 7. Отключаемый мягкий снегопад
+      // =========================================================================
+      const ctx = el.snowCanvas.getContext('2d');
+      let flakes = [];
+
+      function resizeSnowCanvas() {
+        el.snowCanvas.width = window.innerWidth;
+        el.snowCanvas.height = window.innerHeight;
+      }
+
+      function initFlakes() {
+        const count = Math.min(55, Math.floor(window.innerWidth / 25));
+        flakes = Array.from({ length: count }, () => ({
+          x: Math.random() * el.snowCanvas.width,
+          y: Math.random() * el.snowCanvas.height,
+          r: Math.random() * 2.2 + 0.8,
+          speedY: Math.random() * 0.65 + 0.25,
+          speedX: Math.random() * 0.4 - 0.2,
+          opacity: Math.random() * 0.5 + 0.2
+        }));
+      }
+
+      function drawSnow() {
+        ctx.clearRect(0, 0, el.snowCanvas.width, el.snowCanvas.height);
+        if (!snowEnabled) return;
+
+        for (const f of flakes) {
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(224, 242, 254, ${f.opacity})`;
+          ctx.fill();
+
+          f.y += f.speedY;
+          f.x += f.speedX;
+
+          if (f.y > el.snowCanvas.height + 5) {
+            f.y = -5;
+            f.x = Math.random() * el.snowCanvas.width;
+          }
+          if (f.x > el.snowCanvas.width + 5) f.x = -5;
+          if (f.x < -5) f.x = el.snowCanvas.width + 5;
         }
 
-        const result = await response.json();
-        const jsonText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (!jsonText) {
-          throw new Error('Пустой ответ от ИИ');
-        }
+        snowAnimId = requestAnimationFrame(drawSnow);
+      }
 
-        const parsed = JSON.parse(jsonText);
-
-        // Update inputs
-        el.qtyHuge.value = Math.max(0, parseInt(parsed.huge, 10) || 0);
-        el.qtyLarge.value = Math.max(0, parseInt(parsed.large, 10) || 0);
-        el.qtyOthers.value = Math.max(0, parseInt(parsed.others, 10) || 0);
-
-        recalculateTotals();
-        renderDetailsBreakdown(parsed.details || []);
-
-        const totalFound = (parsed.huge || 0) + (parsed.large || 0) + (parsed.others || 0);
-        if (totalFound > 0) {
-          showBanner(`Распознано подарков: ${formatNumber(totalFound)} шт. (Огромных: ${parsed.huge || 0}, Больших: ${parsed.large || 0}, Остальных: ${parsed.others || 0})`, 'success');
+      function updateSnowUI() {
+        el.snowText.textContent = snowEnabled ? 'Снег: вкл' : 'Снег: выкл';
+        el.snowIcon.textContent = snowEnabled ? '❄️' : '🌙';
+        if (snowAnimId) cancelAnimationFrame(snowAnimId);
+        if (snowEnabled) {
+          drawSnow();
         } else {
-          showBanner('На скриншоте не удалось найти подарки. Проверьте чёткость фото или введите количество вручную.', 'warning');
+          ctx.clearRect(0, 0, el.snowCanvas.width, el.snowCanvas.height);
         }
-      } catch (err) {
-        console.error('Ошибка анализа скриншота:', err);
-        showBanner('Ошибка при обращении к ИИ. Попробуйте ещё раз или введите количество вручную.', 'error');
-      } finally {
-        el.loadingOverlay.classList.add('hidden');
-        el.reanalyzeBtn.disabled = false;
-      }
-    }
-
-    function renderDetailsBreakdown(details) {
-      if (!Array.isArray(details) || details.length === 0) {
-        el.detailsPanel.classList.add('hidden');
-        return;
       }
 
-      el.detailsContent.innerHTML = '';
-      let matchedCount = 0;
-
-      const catBadges = {
-        huge: '<span class="px-1.5 py-0.5 rounded bg-red-500/20 text-red-300 border border-red-500/30">Огромный</span>',
-        large: '<span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Большой</span>',
-        others: '<span class="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/30">Остальные</span>'
-      };
-
-      details.forEach(item => {
-        if (item.weight_match) matchedCount++;
-        const row = document.createElement('div');
-        row.className = 'flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-lg bg-slate-900/70 border border-slate-800';
-        const statusText = item.weight_match
-          ? `<span class="text-emerald-400 font-semibold">${item.raw_count_text} = ${item.weight_text} ✓</span>`
-          : `<span class="text-amber-300 font-semibold">${item.raw_count_text} / ${item.weight_text} → ${item.verified_count} шт.</span>`;
-
-        row.innerHTML = `
-          <div class="flex items-center gap-2">
-            ${catBadges[item.category] || catBadges.others}
-            <span class="text-slate-200 font-medium">${escapeHtml(item.label || 'Подарок')}</span>
-          </div>
-          <div>${statusText}</div>
-        `;
-        el.detailsContent.appendChild(row);
+      el.toggleSnowBtn.addEventListener('click', () => {
+        snowEnabled = !snowEnabled;
+        try {
+          localStorage.setItem(STORAGE_KEY_SNOW, snowEnabled ? '1' : '0');
+        } catch (e) {}
+        updateSnowUI();
       });
 
-      el.detailsBadge.textContent = `${matchedCount}/${details.length} сверено по весу`;
-      el.detailsPanel.classList.remove('hidden');
-    }
+      window.addEventListener('resize', () => {
+        resizeSnowCanvas();
+        initFlakes();
+      });
 
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    // =========================================================================
-    // 6. Subtle Animated Falling Snowflakes
-    // =========================================================================
-    const ctx = el.snowCanvas.getContext('2d');
-    let flakes = [];
-    let snowAnimId = null;
-
-    function resizeSnowCanvas() {
-      el.snowCanvas.width = window.innerWidth;
-      el.snowCanvas.height = window.innerHeight;
-    }
-
-    function initFlakes() {
-      const count = Math.min(55, Math.floor(window.innerWidth / 25));
-      flakes = Array.from({ length: count }, () => ({
-        x: Math.random() * el.snowCanvas.width,
-        y: Math.random() * el.snowCanvas.height,
-        r: Math.random() * 2.2 + 0.8,
-        speedY: Math.random() * 0.65 + 0.25,
-        speedX: Math.random() * 0.4 - 0.2,
-        opacity: Math.random() * 0.55 + 0.2
-      }));
-    }
-
-    function drawSnow() {
-      ctx.clearRect(0, 0, el.snowCanvas.width, el.snowCanvas.height);
-      if (!snowEnabled) return;
-
-      for (const f of flakes) {
-        ctx.beginPath();
-        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(224, 242, 254, ${f.opacity})`;
-        ctx.fill();
-
-        f.y += f.speedY;
-        f.x += f.speedX;
-
-        if (f.y > el.snowCanvas.height + 5) {
-          f.y = -5;
-          f.x = Math.random() * el.snowCanvas.width;
-        }
-        if (f.x > el.snowCanvas.width + 5) f.x = -5;
-        if (f.x < -5) f.x = el.snowCanvas.width + 5;
-      }
-
-      snowAnimId = requestAnimationFrame(drawSnow);
-    }
-
-    function updateSnowUI() {
-      el.snowText.textContent = snowEnabled ? 'Снег: вкл' : 'Снег: выкл';
-      el.snowIcon.textContent = snowEnabled ? '❄️' : '🌙';
-      if (snowEnabled) {
-        if (snowAnimId) cancelAnimationFrame(snowAnimId);
-        drawSnow();
-      } else {
-        if (snowAnimId) cancelAnimationFrame(snowAnimId);
-        ctx.clearRect(0, 0, el.snowCanvas.width, el.snowCanvas.height);
-      }
-    }
-
-    el.toggleSnowBtn.addEventListener('click', () => {
-      snowEnabled = !snowEnabled;
-      try { localStorage.setItem(STORAGE_KEY_SNOW, snowEnabled ? '1' : '0'); } catch (e) {}
-      updateSnowUI();
-    });
-
-    window.addEventListener('resize', () => {
-      resizeSnowCanvas();
-      initFlakes();
-    });
-
-    // =========================================================================
-    // 7. Initialization
-    // =========================================================================
-    window.addEventListener('load', () => {
+      // =========================================================================
+      // 8. Инициализация
+      // =========================================================================
       loadSavedPrices();
       recalculateTotals();
+      updateApiKeyIndicator();
 
       try {
-        const savedSnow = localStorage.getItem(STORAGE_KEY_SNOW);
-        if (savedSnow === '0') snowEnabled = false;
+        if (localStorage.getItem(STORAGE_KEY_SNOW) === '0') {
+          snowEnabled = false;
+        }
       } catch (e) {}
 
       resizeSnowCanvas();
       initFlakes();
       updateSnowUI();
-    });
+    })();
   </script>
 </body>
 </html>
